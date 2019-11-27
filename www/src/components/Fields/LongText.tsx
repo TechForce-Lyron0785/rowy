@@ -8,6 +8,7 @@ import Paper from "@material-ui/core/Paper";
 import TextareaAutosize from "@material-ui/core/TextareaAutosize";
 import ClickAwayListener from "@material-ui/core/ClickAwayListener";
 import EditorContext from "contexts/editorContext";
+import { FieldType } from ".";
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
@@ -38,7 +39,7 @@ const LongText = (props: Props) => {
     <div className={classes.root}>
       <IconButton
         onClick={() => {
-          editorContext.open(props);
+          editorContext.open(props, FieldType.longText);
         }}
       >
         <ExpandIcon />
