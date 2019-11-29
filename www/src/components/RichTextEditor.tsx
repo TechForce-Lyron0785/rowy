@@ -1,17 +1,13 @@
 import React, { useContext, useRef, useEffect } from "react";
 import { createStyles, makeStyles, Theme } from "@material-ui/core/styles";
 import EditorContext from "contexts/editorContext";
-import Modal from "@material-ui/core/Modal";
-import Fade from "@material-ui/core/Fade";
-import Paper from "@material-ui/core/Paper";
-import Typography from "@material-ui/core/Typography";
 import { FieldType } from "./Fields";
 import ReactQuill from "react-quill";
 import Delta from "quill-delta";
 import "react-quill/dist/quill.snow.css";
 import { bucket } from "../firebase";
-import Button from "@material-ui/core/Button";
-import Grid from "@material-ui/core/Grid";
+
+import EditorModel from "./EditorModal";
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
     test: { position: "absolute", top: 10, left: 10 },
@@ -182,71 +178,41 @@ const RichTextEditor = (props: Props) => {
   if (editorContext.fieldType !== FieldType.richText) return <></>;
   const isOpen = editorContext.editorValue !== null;
   return (
-    <Modal
-      className={classes.modal}
-      aria-labelledby="simple-modal-title"
-      aria-describedby="simple-modal-description"
-      open={isOpen}
-      onClose={(event: {}, reason: "backdropClick" | "escapeKeyDown") => {
-        if (reason === "escapeKeyDown") editorContext.cancel();
-      }}
-    >
-      <Fade in={isOpen}>
-        <Paper className={classes.paper}>
-          <ReactQuill
-            //placeholder={placeholder}
-            value={editorContext.editorValue}
-            ref={quillRef}
-            onChange={val => {
-              // const dataURLregEx = /"data:.*?"/;
-              // let matches = val.match(dataURLregEx);
-              // delete matches.index;
-              // delete matches.input;
-              // delete matches.groups;
-              // console.log(matches);
-              editorContext.setEditorValue(val);
-            }}
-            theme="snow"
-            className={classes.quillEditor}
-            //  preserveWhiteSpace
-            modules={{
-              toolbar: {
-                container: [
-                  ["bold", "italic", "underline"],
-                  [{ header: [1, 2, 3, 4, false] }],
+    <EditorModel>
+      <ReactQuill
+        //placeholder={placeholder}
+        value={editorContext.editorValue}
+        ref={quillRef}
+        onChange={val => {
+          // const dataURLregEx = /"data:.*?"/;
+          // let matches = val.match(dataURLregEx);
+          // delete matches.index;
+          // delete matches.input;
+          // delete matches.groups;
+          // console.log(matches);
+          editorContext.setEditorValue(val);
+        }}
+        theme="snow"
+        className={classes.quillEditor}
+        //  preserveWhiteSpace
+        modules={{
+          toolbar: {
+            container: [
+              ["bold", "italic", "underline"],
+              [{ header: [1, 2, 3, 4, false] }],
 
-                  [{ list: "bullet" }, { list: "ordered" }],
-                  [{ indent: "-1" }, { indent: "+1" }],
-                  ["blockquote", "code-block", "video"],
-                  ["link"],
-                ],
-              },
-              clipboard: {
-                matchVisual: false,
-              },
-            }}
-          />
-          <Grid container justify="space-between">
-            <Button
-              size="small"
-              variant="outlined"
-              color="primary"
-              onClick={editorContext.close}
-            >
-              Save
-            </Button>
-            <Button
-              size="small"
-              variant="outlined"
-              color="secondary"
-              onClick={editorContext.cancel}
-            >
-              cancel
-            </Button>
-          </Grid>
-        </Paper>
-      </Fade>
-    </Modal>
+              [{ list: "bullet" }, { list: "ordered" }],
+              [{ indent: "-1" }, { indent: "+1" }],
+              ["blockquote", "code-block", "video"],
+              ["link"],
+            ],
+          },
+          clipboard: {
+            matchVisual: false,
+          },
+        }}
+      />
+    </EditorModel>
   );
 };
 export default RichTextEditor;
