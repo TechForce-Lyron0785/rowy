@@ -85,7 +85,7 @@ function Action({ column, row, value, onSubmit }: CustomCellProps) {
           disabled={isRunning || !!(hasRan && !value.redo)}
         >
           {isRunning ? (
-            <CircularProgress size={16} thickness={5.6} />
+            <CircularProgress color="secondary" size={16} thickness={5.6} />
           ) : hasRan ? (
             <RefreshIcon />
           ) : (
