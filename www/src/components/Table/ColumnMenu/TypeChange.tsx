@@ -42,7 +42,7 @@ export default function FormDialog({
             alignContent="flex-start"
             direction="row"
           >
-            <Typography variant="h6">Rename Column</Typography>
+            <Typography variant="h6">Change Column Type</Typography>
             <IconButton
               onClick={() => {
                 handleClose();
@@ -51,12 +51,11 @@ export default function FormDialog({
               <CloseIcon />
             </IconButton>
           </Grid>
-          <Typography variant="overline">{name}</Typography>
+          <Typography variant="overline">Current Column: {name}</Typography>
 
           <FieldsDropdown
             value={newType}
             onChange={(newType: any) => {
-              console.log(newType.target.value);
               setType(newType.target.value);
             }}
           />
