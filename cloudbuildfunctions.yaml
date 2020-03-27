@@ -23,5 +23,7 @@ steps:
     dir: "cloud_functions/functions"
   - name: node:10.15.1
     entrypoint: yarn
-    args: ["deploy"]
+    args:
+      - "deploy"
+      - "functions:exportTable"
     dir: "cloud_functions/functions"
