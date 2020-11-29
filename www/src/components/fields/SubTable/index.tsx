@@ -2,7 +2,7 @@ import React, { lazy } from "react";
 import { IFieldConfig, FieldType } from "components/fields/types";
 import withCustomCell from "components/Table/withCustomCell";
 
-import SubTableIcon from "@material-ui/icons/CheckBox";
+import SubTableIcon from "assets/icons/SubTable";
 import BasicCell from "./BasicCell";
 import NullEditor from "components/Table/editors/NullEditor";
 
