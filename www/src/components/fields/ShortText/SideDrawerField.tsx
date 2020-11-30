@@ -27,6 +27,7 @@ export default function ShortText({
             label=""
             hiddenLabel
             disabled={disabled}
+            inputProps={{ maxLength: column.config?.maxLength }}
           />
         );
       }}
