@@ -1,6 +1,5 @@
 import * as admin from "firebase-admin";
 export const serverTimestamp = admin.firestore.FieldValue.serverTimestamp;
-import { sendEmail } from "./email";
 import { hasAnyRole } from "./auth";
 
 const characters =
@@ -34,7 +33,6 @@ const identifyTriggerType = (beforeData: any, afterData: any) =>
 export default {
   hasRequiredFields,
   generateId,
-  sendEmail,
   serverTimestamp,
   hasAnyRole,
   asyncForEach,
