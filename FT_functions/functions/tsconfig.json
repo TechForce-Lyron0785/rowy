@@ -8,8 +8,11 @@
     "strict": true,
     "noImplicitAny": false,
     "resolveJsonModule": true,
-    "target": "es6"
+    "target": "es6",
+    "lib": ["ESNext"],
+    "strictNullChecks": false
   },
   "compileOnSave": true,
-  "include": ["src", "generateConfig.ts"]
+  "include": ["src", "generateConfig.ts"],
+  "ignore": ["sparks"]
 }
