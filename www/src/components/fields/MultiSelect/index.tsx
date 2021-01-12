@@ -19,7 +19,7 @@ const SideDrawerField = lazy(
 
 export const config: IFieldConfig = {
   type: FieldType.multiSelect,
-  name: "MultiSelect",
+  name: "Multi Select",
   dataType: "string[]",
   initialValue: [],
   icon: <MultiSelectIcon />,

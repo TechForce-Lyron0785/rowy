@@ -44,7 +44,7 @@ const useStyles = makeStyles((theme) =>
   })
 );
 
-export const SingleSelect = React.forwardRef(function SingleSelect(
+export const MultiSelect = React.forwardRef(function MultiSelect(
   { value, setShowComplexCell, disabled, onSubmit }: IPopoverBasicCellProps,
   ref: React.Ref<any>
 ) {
@@ -86,4 +86,4 @@ export const SingleSelect = React.forwardRef(function SingleSelect(
     </ButtonBase>
   );
 });
-export default SingleSelect;
+export default MultiSelect;
