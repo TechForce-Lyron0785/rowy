@@ -6,7 +6,7 @@ import MultiSelect_ from "@antlerengineering/multiselect";
 
 import { sanitiseValue } from "./utils";
 
-export default function SingleSelect({
+export default function MultiSelect({
   value,
   onSubmit,
   column,
