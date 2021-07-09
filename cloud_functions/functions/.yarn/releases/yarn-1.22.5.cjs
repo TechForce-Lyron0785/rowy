@@ -117347,8 +117347,8 @@ class PromptUI extends Base {
     var answers = this.answers;
     return defer(() =>
       from(
-        runAsync(question.when)(answers).then(shouldRun => {
-          if (shouldRun) {
+        runAsync(question.when)(answers).then(conditions => {
+          if (conditions) {
             return question;
           }
         })
