@@ -1,15 +1,13 @@
-import { Container, Typography } from "@material-ui/core";
+import { Container, Stack } from "@material-ui/core";
 
-import Navigation from "components/Navigation";
+import SettingsSection from "components/Settings/SettingsSection";
 
 export default function UserSettings() {
   return (
-    <Navigation title="Settings">
-      <Container>
-        <Typography component="h2" variant="h4">
-          Settings
-        </Typography>
-      </Container>
-    </Navigation>
+    <Container maxWidth="sm" sx={{ px: 1, pt: 2, pb: 7 }}>
+      <Stack spacing={4}>
+        <SettingsSection title="Your Account">TODO:</SettingsSection>
+      </Stack>
+    </Container>
   );
 }
