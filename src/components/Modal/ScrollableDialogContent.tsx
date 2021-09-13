@@ -8,7 +8,7 @@ import {
   DialogContentProps,
 } from "@mui/material";
 
-const MemoizedDialogContent = memo(function MemoizedDialogContent({
+const MemoizedDialogContent = memo(function MemoizedDialogContent_({
   setRef,
   ...props
 }: DialogContentProps & { setRef: any }) {
