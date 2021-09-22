@@ -1,15 +1,12 @@
 import { useLocation } from "react-router-dom";
 import queryString from "query-string";
 
-import { useMediaQuery, Stack, Paper, Typography, Button } from "@mui/material";
-import { alpha } from "@mui/material/styles";
-import DiscordIcon from "assets/icons/Discord";
-import TwitterIcon from "@mui/icons-material/Twitter";
+import { useMediaQuery, Stack, Typography, Link } from "@mui/material";
 
-import Logo from "assets/Logo";
+import MarketingBanner from "components/Auth/MarketingBanner";
 import AuthLayout from "components/Auth/AuthLayout";
 import FirebaseUi from "components/Auth/FirebaseUi";
-import { homepage } from "@root/package.json";
+import { EXTERNAL_LINKS } from "constants/externalLinks";
 
 export default function SignUpPage() {
   const { search } = useLocation();
@@ -20,86 +17,15 @@ export default function SignUpPage() {
     uiConfig.signInSuccessUrl = parsed.redirect;
   }
 
+  const isMobile = useMediaQuery((theme: any) => theme.breakpoints.down("md"));
+
   return (
     <Stack direction="row">
-      <Paper
-        elevation={4}
-        square
-        sx={{
-          display: { xs: "none", md: "block" },
-
-          width: 520,
-          gridColumn: 1,
-          gridRow: "1 / 4",
-
-          backgroundColor: (theme) =>
-            alpha(theme.palette.background.paper, 0.5),
-          backdropFilter: "blur(20px) saturate(150%)",
-
-          pt: (theme) => `max(env(safe-area-inset-top), ${theme.spacing(8)})`,
-          pb: (theme) =>
-            `max(env(safe-area-inset-bottom), ${theme.spacing(8)})`,
-          pl: (theme) => `max(env(safe-area-inset-left), ${theme.spacing(8)})`,
-          pr: 8,
-        }}
-      >
-        <Stack
-          direction="column"
-          justifyContent="space-between"
-          spacing={4}
-          style={{ height: "100%" }}
-        >
-          <a href={homepage} target="_blank" rel="noopener noreferrer">
-            <Logo size={2} />
-          </a>
-
-          <div>
-            <Typography
-              component="p"
-              variant="h5"
-              sx={{ fontWeight: "normal", fontSize: 28 / 16 + "rem" }}
-              paragraph
-            >
-              Manage Firestore data in a spreadsheet-like&nbsp;UI
-            </Typography>
-            <Typography
-              component="p"
-              variant="h5"
-              sx={{ fontWeight: "normal", fontSize: 28 / 16 + "rem" }}
-              paragraph
-            >
-              Write Cloud Functions effortlessly&nbsp;in the browser
-            </Typography>
-            <Typography
-              component="p"
-              variant="h5"
-              sx={{ fontWeight: "normal", fontSize: 28 / 16 + "rem" }}
-              paragraph
-            >
-              Connect to your favorite third&nbsp;party platforms
-            </Typography>
-          </div>
-
-          <Stack direction="row" spacing={1}>
-            <Button
-              variant="outlined"
-              startIcon={<DiscordIcon color="action" />}
-            >
-              Join our Community
-            </Button>
-            <Button
-              variant="outlined"
-              startIcon={<TwitterIcon color="action" />}
-            >
-              Follow on Twitter
-            </Button>
-          </Stack>
-        </Stack>
-      </Paper>
+      <MarketingBanner />
 
       <div style={{ flexGrow: 1 }}>
         <AuthLayout
-          hideLogo
+          hideLogo={!isMobile}
           title="Sign Up"
           description={
             <>
@@ -115,6 +41,31 @@ export default function SignUpPage() {
           }
         >
           <FirebaseUi uiConfig={uiConfig} />
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            style={{ marginTop: 16 }}
+          >
+            By signing up, you agree to our{" "}
+            <Link
+              href={EXTERNAL_LINKS.terms}
+              target="_blank"
+              rel="noopener noreferrer"
+              color="text.secondary"
+            >
+              Terms and Conditions
+            </Link>{" "}
+            and{" "}
+            <Link
+              href={EXTERNAL_LINKS.privacy}
+              target="_blank"
+              rel="noopener noreferrer"
+              color="text.secondary"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </Typography>
         </AuthLayout>
       </div>
     </Stack>
