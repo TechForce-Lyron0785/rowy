@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { EditorProps } from "react-data-grid";
 import { useProjectContext } from "contexts/ProjectContext";
 import { IHeavyCellProps } from "components/fields/types";
@@ -26,15 +26,28 @@ export default function withSideDrawerEditor(
     }, [column]);
 
     return HeavyCell ? (
-      <HeavyCell
-        {...(props as any)}
-        value={getCellValue(row, column.key)}
-        name={column.name as string}
-        type={(column as any).type}
-        docRef={props.row.ref}
-        onSubmit={() => {}}
-        disabled={props.column.editable === false}
-      />
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          padding: "var(--cell-padding)",
+          position: "relative",
+          overflow: "hidden",
+          contain: "strict",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
+        <HeavyCell
+          {...(props as any)}
+          value={getCellValue(row, column.key)}
+          name={column.name as string}
+          type={(column as any).type}
+          docRef={props.row.ref}
+          onSubmit={() => {}}
+          disabled={props.column.editable === false}
+        />
+      </div>
     ) : null;
   };
 }
