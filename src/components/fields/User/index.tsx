@@ -13,6 +13,10 @@ const SideDrawerField = lazy(
   () =>
     import("./SideDrawerField" /* webpackChunkName: "SideDrawerField-User" */)
 );
+const Settings = lazy(
+  () =>
+    import("../CreatedBy/Settings" /* webpackChunkName: "Settings-CreatedBy" */)
+);
 
 export const config: IFieldConfig = {
   type: FieldType.user,
@@ -26,5 +30,6 @@ export const config: IFieldConfig = {
   TableCell: withHeavyCell(BasicCell, TableCell),
   TableEditor: withSideDrawerEditor(TableCell),
   SideDrawerField,
+  settings: Settings,
 };
 export default config;
