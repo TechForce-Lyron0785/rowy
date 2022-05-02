@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { useAtom, PrimitiveAtom } from "jotai";
+import { useAtom, PrimitiveAtom, useSetAtom } from "jotai";
 import { Scope } from "jotai/core/atom";
-import { useUpdateAtom, RESET } from "jotai/utils";
+import { RESET } from "jotai/utils";
 import {
   doc,
   DocumentData,
@@ -13,7 +13,7 @@ import {
 import { useErrorHandler } from "react-error-boundary";
 
 import { globalScope } from "@src/atoms/globalScope";
-import { UpdateFunction } from "@src/atoms/types";
+import { UpdateDocFunction } from "@src/atoms/types";
 import { firebaseDbAtom } from "@src/sources/ProjectSourceFirebase";
 
 /** Options for {@link useFirestoreDocWithAtom} */
@@ -27,14 +27,13 @@ interface IUseFirestoreDocWithAtomOptions<T> {
   /** Optionally create the document if it doesn’t exist with the following data */
   createIfNonExistent?: T;
   /** Set this atom’s value to a function that updates the document. Uses same scope as `dataScope`. */
-  updateDataAtom?: PrimitiveAtom<UpdateFunction<T> | null>;
+  updateDataAtom?: PrimitiveAtom<UpdateDocFunction<T> | null>;
 }
 
 /**
- * Attaches a listener for Firestore documents and unsubscribes on unmount.
+ * Attaches a listener for a Firestore document and unsubscribes on unmount.
  * Gets the Firestore instance initiated in globalScope.
- * Updates an atom and optionally Suspends that atom until the first snapshot
- * is received.
+ * Updates an atom and Suspends that atom until the first snapshot is received.
  *
  * @param dataAtom - Atom to store data in
  * @param dataScope - Atom scope
@@ -42,14 +41,14 @@ interface IUseFirestoreDocWithAtomOptions<T> {
  * @param options - {@link IUseFirestoreDocWithAtomOptions}
  */
 export function useFirestoreDocWithAtom<T = DocumentData>(
-  dataAtom: PrimitiveAtom<DocumentData>,
+  dataAtom: PrimitiveAtom<T>,
   dataScope: Scope | undefined,
   path: string | undefined,
   options?: IUseFirestoreDocWithAtomOptions<T>
 ) {
   const [firebaseDb] = useAtom(firebaseDbAtom, globalScope);
-  const setDataAtom = useUpdateAtom(dataAtom, dataScope);
-  const setUpdateDataAtom = useUpdateAtom(
+  const setDataAtom = useSetAtom(dataAtom, dataScope);
+  const setUpdateDataAtom = useSetAtom(
     options?.updateDataAtom || (dataAtom as any),
     globalScope
   );
@@ -72,7 +71,7 @@ export function useFirestoreDocWithAtom<T = DocumentData>(
 
     // Suspend data atom until we get the first snapshot
     if (!disableSuspense) {
-      setDataAtom(new Promise(() => {}));
+      setDataAtom(new Promise(() => {}) as unknown as T);
       suspended = true;
     }
 
@@ -84,13 +83,13 @@ export function useFirestoreDocWithAtom<T = DocumentData>(
 
     const unsubscribe = onSnapshot(
       ref,
-      (doc) => {
+      (docSnapshot) => {
         try {
-          if (!doc.exists() && !!createIfNonExistent) {
-            setDoc(doc.ref, createIfNonExistent);
+          if (!docSnapshot.exists() && !!createIfNonExistent) {
+            setDoc(docSnapshot.ref, createIfNonExistent);
             setDataAtom(createIfNonExistent);
           } else {
-            setDataAtom(doc.data() || {});
+            setDataAtom(docSnapshot.data() || ({} as T));
           }
         } catch (error) {
           if (onError) onError(error as FirestoreError);
@@ -99,7 +98,7 @@ export function useFirestoreDocWithAtom<T = DocumentData>(
         suspended = false;
       },
       (error) => {
-        if (suspended) setDataAtom({});
+        if (suspended) setDataAtom({} as T);
         if (onError) onError(error);
         else handleError(error);
       }
