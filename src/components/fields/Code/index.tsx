@@ -7,7 +7,7 @@ import BasicCell from "./BasicCell";
 import withSideDrawerEditor from "@src/components/Table/editors/withSideDrawerEditor";
 
 const Settings = lazy(
-  () => import("./Settings" /* webpackChunkName: "Settings-ConnectService" */)
+  () => import("./Settings" /* webpackChunkName: "Settings-Code" */)
 );
 
 const SideDrawerField = lazy(
