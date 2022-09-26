@@ -3,16 +3,15 @@ import { useEffect } from "react";
 import {
   Menu,
   MenuProps,
-  ListSubheader,
   MenuItem,
-  ListItemIcon,
   ListItemSecondaryAction,
   Divider,
+  ListItem,
+  ListItemText,
 } from "@mui/material";
 import InlineOpenInNewIcon from "@src/components/InlineOpenInNewIcon";
-import SocialLogo from "@src/components/SocialLogo";
 
-import { EXTERNAL_LINKS } from "@src/constants/externalLinks";
+import { EXTERNAL_LINKS, WIKI_LINKS } from "@src/constants/externalLinks";
 import { logEvent, analytics } from "analytics";
 
 export default function HelpMenu({
@@ -46,28 +45,9 @@ export default function HelpMenu({
       id="help-menu"
       anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
       transformOrigin={{ vertical: "bottom", horizontal: "left" }}
-      sx={{ "& .MuiPaper-root": { mt: 1.5, py: 1 } }}
+      sx={{ "& .MuiPaper-root": { mt: 1.5 } }}
       PaperProps={{ elevation: 12 }}
     >
-      <ListSubheader
-        sx={{
-          mb: 0.5,
-          typography: "subtitle1",
-        }}
-      >
-        Get support
-      </ListSubheader>
-      <ListSubheader
-        sx={{
-          mb: 1.5,
-          maxWidth: 260,
-          typography: "body2",
-          color: "text.secondary",
-        }}
-      >
-        Reach out for help and find FAQs on GitHub Discussions
-      </ListSubheader>
-
       <MenuItem
         component="a"
         href={EXTERNAL_LINKS.gitHub + "/discussions"}
@@ -75,14 +55,20 @@ export default function HelpMenu({
         rel="noopener noreferrer"
         onClick={onClose as any}
       >
-        <ListItemIcon sx={{ mr: 1 }}>
-          <SocialLogo platform="gitHub" />
-        </ListItemIcon>
-        GitHub Discussions
+        Get support
         {externalLinkIcon}
       </MenuItem>
 
-      <Divider variant="middle" />
+      <MenuItem
+        component="a"
+        href={WIKI_LINKS.faqs}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClose as any}
+      >
+        FAQs
+        {externalLinkIcon}
+      </MenuItem>
 
       <MenuItem
         component="a"
@@ -91,12 +77,18 @@ export default function HelpMenu({
         rel="noopener noreferrer"
         onClick={onClose as any}
       >
-        <ListItemIcon sx={{ mr: 1 }}>
-          <SocialLogo platform="gitHub" />
-        </ListItemIcon>
-        Feature request
+        Feature requests
         {externalLinkIcon}
       </MenuItem>
+
+      <Divider variant="middle" />
+
+      <ListItem>
+        <ListItemText
+          primary={`Rowy v${meta.version}`}
+          primaryTypographyProps={{ color: "text.disabled" }}
+        />
+      </ListItem>
     </Menu>
   );
 }
